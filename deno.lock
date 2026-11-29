@@ -42,7 +42,7 @@
     "jsr:@std/yaml@^1.3.0": "1.3.0",
     "jsr:@zip-js/zip-js@^2.25.0": "2.25.0",
     "npm:@modelcontextprotocol/sdk@^1.32.2": "1.32.2_zod@4.6.7",
-    "npm:@modelcontextprotocol/server-memory@^2.2.1": "2.2.1",
+    "npm:@modelcontextprotocol/server-memory@^2.2.2": "2.2.2",
     "npm:@octokit/plugin-paginate-rest@16": "16.0.0_@octokit+core@7.0.8",
     "npm:@octokit/rest@^22.0.1": "22.0.1_@octokit+core@7.0.6",
     "npm:@types/semver@^7.8.0": "7.8.0",
@@ -240,7 +240,7 @@
     }
   },
   "npm": {
-    "@hono/node-server@2.1.5_hono@4.13.19": {
+    "@hono/node-server@2.1.5_hono@4.13.23": {
       "integrity": "sha512-MgP/I06GdvsilDspMk/qmRzpk8LOUStP6jFAbSRi40W09DhoyUn+Mj7eyKICPqeYKybOjVFLVIAQzvu1bfIa7Q==",
       "dependencies": [
         "hono"
@@ -282,8 +282,8 @@
         "zod-to-json-schema"
       ]
     },
-    "@modelcontextprotocol/server-memory@2.2.1": {
-      "integrity": "sha512-MMk597vxcPbnDvHYJ5aw+ODXrVnxJvZuL0K1MpX5uOg9EBmO4Tbz7q0VezVG7fIq9Woas9HM7UNC4T4iUTYI8A==",
+    "@modelcontextprotocol/server-memory@2.2.2": {
+      "integrity": "sha512-7t7Gwt7LTbYSaT1jtNXKnKEPAieo63qHKoHlfLcTmQroNZnOFpd/IpGN0milAmDdLOUBpesVmMzJhIwAipu8Ug==",
       "dependencies": [
         "@modelcontextprotocol/node",
         "@modelcontextprotocol/server",
@@ -718,8 +718,8 @@
         "function-bind"
       ]
     },
-    "hono@4.13.19": {
-      "integrity": "sha512-KmXvQAXwcAHV+muzbIwoJ23niEB5nMoDVr9WcRkU8mvjUECm/1+7v4Jgp7P7a+H6MLFrh+vXrGonGrGS+RQfkA=="
+    "hono@4.13.23": {
+      "integrity": "sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg=="
     },
     "html-escaper@3.0.3": {
       "integrity": "sha512-RuMffC89BOWQoY0WKGpIhn5gX3iI54O6nRA0yC124NYVtzjmFWBIiFd8M0x+ZdX0P9R4lADg1mgP8C7PxGOWuQ=="
@@ -1042,7 +1042,7 @@
       "jsr:@std/yaml@^1.3.0",
       "jsr:@zip-js/zip-js@^2.25.0",
       "npm:@modelcontextprotocol/sdk@^1.32.2",
-      "npm:@modelcontextprotocol/server-memory@^2.2.1",
+      "npm:@modelcontextprotocol/server-memory@^2.2.2",
       "npm:@octokit/plugin-paginate-rest@16",
       "npm:@octokit/rest@^22.0.1",
       "npm:@types/semver@^7.8.0",
