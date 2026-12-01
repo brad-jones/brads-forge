@@ -5,7 +5,14 @@ const repo = "pitchfork";
 
 export default new r.Recipe({
   name: "pitchfork",
-  version: r.latestGithubTag({ owner, repo }),
+  // Upstream pushes the tag before the release assets are published, so follow the latest published release.
+  version: async () => {
+    const token = Deno.env.get("GH_TOKEN") ?? Deno.env.get("GITHUB_TOKEN") ?? Deno.env.get("GITHUB_API_TOKEN");
+    const release = await r.http.get(`https://api.github.com/repos/${owner}/${repo}/releases/latest`, {
+      headers: token ? { authorization: `Bearer ${token}` } : {},
+    }).json<{ tag_name: string }>();
+    return { raw: release.tag_name, semver: r.coerceSemVer(release.tag_name) };
+  },
   sources: r.githubReleaseAssets({
     owner,
     repo,
