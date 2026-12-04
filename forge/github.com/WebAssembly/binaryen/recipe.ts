@@ -19,7 +19,12 @@ const tools = [
 
 export default new r.Recipe({
   name: "binaryen",
-  version: r.latestGithubTag({ owner, repo, tagFilter: /^version_\d+$/ }),
+  version: r.latestGithubTag({
+    owner,
+    repo,
+    // version_134 has no GitHub release, the release was published as version_134.a instead.
+    tagFilter: (tag) => tag !== "version_134" && /^version_\d+(\.a)?$/.test(tag),
+  }),
   sources: r.githubReleaseAssets({
     owner,
     repo,
