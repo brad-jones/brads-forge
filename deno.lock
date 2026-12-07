@@ -42,7 +42,7 @@
     "jsr:@std/yaml@^1.3.0": "1.3.0",
     "jsr:@zip-js/zip-js@^2.25.1": "2.25.1",
     "npm:@modelcontextprotocol/sdk@^1.32.2": "1.32.2_zod@4.6.7",
-    "npm:@modelcontextprotocol/server-memory@^2.2.2": "2.2.2",
+    "npm:@modelcontextprotocol/server-memory@^2.2.3": "2.2.3",
     "npm:@octokit/plugin-paginate-rest@16": "16.0.0_@octokit+core@7.0.8",
     "npm:@octokit/rest@^22.0.1": "22.0.1_@octokit+core@7.0.6",
     "npm:@types/semver@^7.8.0": "7.8.0",
@@ -282,8 +282,8 @@
         "zod-to-json-schema"
       ]
     },
-    "@modelcontextprotocol/server-memory@2.2.2": {
-      "integrity": "sha512-7t7Gwt7LTbYSaT1jtNXKnKEPAieo63qHKoHlfLcTmQroNZnOFpd/IpGN0milAmDdLOUBpesVmMzJhIwAipu8Ug==",
+    "@modelcontextprotocol/server-memory@2.2.3": {
+      "integrity": "sha512-kASjiuDULfPlu6SWqJiE1jAdoRhV9eT0VVe+XK90+GubIjR66/l+pf6ShBzLpZMxLGA/K33b0nePeQ0iOqMmJQ==",
       "dependencies": [
         "@modelcontextprotocol/node",
         "@modelcontextprotocol/server",
@@ -1042,7 +1042,7 @@
       "jsr:@std/yaml@^1.3.0",
       "jsr:@zip-js/zip-js@^2.25.1",
       "npm:@modelcontextprotocol/sdk@^1.32.2",
-      "npm:@modelcontextprotocol/server-memory@^2.2.2",
+      "npm:@modelcontextprotocol/server-memory@^2.2.3",
       "npm:@octokit/plugin-paginate-rest@16",
       "npm:@octokit/rest@^22.0.1",
       "npm:@types/semver@^7.8.0",
