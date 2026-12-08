@@ -5,7 +5,17 @@ const repo = "deno";
 
 export default new r.Recipe({
   name: "deno",
-  version: r.latestGithubTag({ owner, repo }),
+  // Upstream pushes the tag before the release and its assets are published, so
+  // the newest tag can 404 on the releases API. Use the latest published release.
+  version: async () => {
+    const token = Deno.env.get("GH_TOKEN") ?? Deno.env.get("GITHUB_TOKEN") ?? Deno.env.get("GITHUB_API_TOKEN");
+    const resp = await fetch(`https://api.github.com/repos/${owner}/${repo}/releases/latest`, {
+      headers: { accept: "application/vnd.github+json", ...(token ? { authorization: `Bearer ${token}` } : {}) },
+    });
+    if (!resp.ok) throw new Error(`failed to get latest release: ${resp.status}`);
+    const raw: string = (await resp.json()).tag_name;
+    return { raw, semver: r.coerceSemVer(raw) };
+  },
   sources: r.githubReleaseAssets({
     owner,
     repo,
