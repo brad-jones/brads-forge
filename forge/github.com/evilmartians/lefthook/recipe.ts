@@ -33,7 +33,7 @@ export default new r.Recipe({
   },
   tests: {
     func: async ({ pkgVersion }) => {
-      if (await r.$`lefthook version`.text() !== pkgVersion) {
+      if (r.coerceSemVer(await r.$`lefthook version`.text()) !== pkgVersion) {
         throw new Error(`unexpected version returned from binary`);
       }
     },
