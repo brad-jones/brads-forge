@@ -22,7 +22,7 @@ jobs:
           activate-environment: true
 
       - name: 🧹 Cleanup old versions
-        run: task prefix-clean -- --older-than-days 365 --yes
+        run: task prefix-clean -- --older-than-days 180 --yes
 
   build:
     needs: clean
