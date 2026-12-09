@@ -1,5 +1,8 @@
-lockfile_version: '1'
-apm_version: 0.33.0
+lockfile_version: '4'
+apm_version: 0.40.0
+manifest_targets:
+- claude
+- copilot
 dependencies:
 - repo_url: anthropics/skills
   name: skill-creator
@@ -86,7 +89,7 @@ dependencies:
     .claude/skills/skill-creator/scripts/run_eval.py: sha256:43e3b8f80dbf69c343967ba77e268fae991d9fa3ed68b32a0ff02532cd48657f
     .claude/skills/skill-creator/scripts/run_loop.py: sha256:7bd6f674203168520517eec94c55f493c0d154339b061b4d7c0f0dad187d0f21
     .claude/skills/skill-creator/scripts/utils.py: sha256:3af8ae62c40c73ab712207436a0d9a981e845f25c5a7040229eb189cc8e45bb1
-  content_hash: sha256:b2bfe91d69ca99994c0566baede889e7d2b9bb8791c6b6106c5d387392f717f6
+  content_hash: sha256:412558e2d4103a965f8bd319273797a4787f1d4635c2b16f1df0d77d7e0680f4
 - repo_url: denoland/skills
   name: deno
   host: github.com
@@ -108,7 +111,7 @@ dependencies:
     .agents/skills/deno/references/CLI.md: sha256:d95e2b119f2de24c9962092a38abdb1565b93c0a2d78e42d883d097cec62b276
     .claude/skills/deno/SKILL.md: sha256:96bcaefb9ec0b388fcf0fbffbc7aa5d566860076f706ab3972f7f5fc59494527
     .claude/skills/deno/references/CLI.md: sha256:d95e2b119f2de24c9962092a38abdb1565b93c0a2d78e42d883d097cec62b276
-  content_hash: sha256:521160aba6a974f19a0f768f76337b7d524085288a6b07e939bb391b01667238
+  content_hash: sha256:e563b2fdecabb3f935662d55c9abe623ee3ec2fc3b60664487e26b7098f5eb24
 - repo_url: github/awesome-copilot
   name: git-commit
   host: github.com
@@ -126,7 +129,7 @@ dependencies:
   deployed_file_hashes:
     .agents/skills/git-commit/SKILL.md: sha256:2ba71a0d5ba0add9f8414567d2f54906def78ea843e3c05f3791e485a1e82e3b
     .claude/skills/git-commit/SKILL.md: sha256:2ba71a0d5ba0add9f8414567d2f54906def78ea843e3c05f3791e485a1e82e3b
-  content_hash: sha256:78b6a33700091345cd449f9e3642ddd611b479b341efc9d6c750f7e04d15216a
+  content_hash: sha256:0edc3da98c36f6771fc297015f739a2eddeaa4b637e7c432bddd2870d0463d5c
 - repo_url: tttpob/bioinfo-skills
   name: pixi
   host: github.com
@@ -228,53 +231,8 @@ dependencies:
     .claude/skills/pixi/workflows/initialize.md: sha256:2d1b1895ccd227af6382366c346edaa8f64d3a85417476ace9ae4613b0e1a83d
     .claude/skills/pixi/workflows/inspect.md: sha256:7a72d64ac6b6d5bdfef14b05893605ff83343bfd5750d23c21c7a763792fbc28
     .claude/skills/pixi/workflows/run.md: sha256:d1a7b8e169b8aa84f211db4b1f49b3b8e7e04439351cdbfc38e5ba6aaac468bd
-  content_hash: sha256:a9d0f94da09461d28893db4cdb8110fd474f212eacae32fdaec5911ff57a9a58
+  content_hash: sha256:97f3eee9be68541f7f4d948811b0aa9d96b15c7e351270cb542c99843492448e
 deployments:
-- kind: project-relative
-  target: claude
-  value: .claude/rules/apm.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:f08a103f2fbca6997396775cc0186cd0cb67217850bf52a5acd07d7eb789e653
-- kind: project-relative
-  target: claude
-  value: .claude/rules/code-comments.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:f5816810f475ef357a24ad25b5f81e0bce025c614629233dd452f626c9770de5
-- kind: project-relative
-  target: claude
-  value: .claude/rules/git.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:4ca5dbed6b8606f013ff6c423f53aeb3173da12a8c463f9b86ecf4f3aba31a3f
-- kind: project-relative
-  target: claude
-  value: .claude/rules/pixi.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:ca0304e39d8e92ace7c5006850c1a464398c8c21c7a8cfc21af58ccc4a721ecf
-- kind: project-relative
-  target: claude
-  value: .claude/rules/task.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:f9f545a15d53f86954ea1a141dd4170f4e8afb6504590d6c78fb9b9a57c8ac57
 - kind: project-relative
   target: claude
   value: .claude/skills/adr
@@ -427,7 +385,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:13e75aaa60fbf0015c96b13407a2c685b88045d664491daf7c776a197e7ca390
+  content_hash: sha256:52cb27dd8c0da97a59202d834642a2647aa13ee9b3c52b35255faf5e5f448386
 - kind: project-relative
   target: claude
   value: .claude/skills/forge-recipe/references/recipe-examples.md
@@ -925,6 +883,96 @@ deployments:
   content_hash: sha256:bbb1bf79b41da2193cfef9e6652ea370c5cbaf71bca5b7473042bf8ab3a08326
 - kind: project-relative
   target: copilot
+  value: .agents/skills/adr
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/adr/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:25a705c22de910ae0626328dc6efb241313cb77ccb116e8e0675740206cfea27
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/adr/references/adr-template-minimal.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:fdacd20ca99df002451fa8724e7b0b204c252604b586fafbfb60bbbf28a47a9f
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/adr/references/adr-template.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:1dd2cbf38d24ceb5f7248b2e91358c8186ea6c318f036aa29b7e039c09f0cafb
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/apm
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/apm/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:2a467a2b87a4cc4d44859790f77f824165e77b61077017d25f9db95d124130c1
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/cocogitto
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/cocogitto/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:3ed9d814f412e60f9d3d41e8aa84f54e66d97ce006fc9a1b24bea65ee6382ac5
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/cocogitto/references/changelog-templates.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:e6404f92f068281f7b718c119e67b5109e8d3bc3102bbf301bd4159f02bb46f9
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/cocogitto/references/config-reference.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:9a7af8520dca48ff5e600d1025ef248434d729525acfd7dac62c42d859475764
+- kind: project-relative
+  target: copilot
   value: .agents/skills/deno
   runtime: null
   scope: project
@@ -952,6 +1000,78 @@ deployments:
   content_hash: sha256:d95e2b119f2de24c9962092a38abdb1565b93c0a2d78e42d883d097cec62b276
 - kind: project-relative
   target: copilot
+  value: .agents/skills/forge-recipe
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/forge-recipe/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:844ae68f6c7f19307aa57b29a0050159aef526ec9de1f2e27eadc56c8c45d8f5
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/forge-recipe/references/plan-template.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:c4351d2e596b2375e2c5e3cad406ee0caa44f3a8fd8280718686fd86065681bf
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/forge-recipe/references/recipe-dsl-reference.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:52cb27dd8c0da97a59202d834642a2647aa13ee9b3c52b35255faf5e5f448386
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/forge-recipe/references/recipe-examples.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:543c3b3b09fc5750f28a53f05c2f8a14765fe0ecb96b96712fa70a9d309a27ec
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/forget
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/forget/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:5577451c0c8777b7da1ac0118cf00486f58f7c6be3f79709617b102915250953
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/forget/evals/evals.json
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:43ae5c13fc87133f44a0751628eb1f8ce82abe18a91865112acefa31269b1a0d
+- kind: project-relative
+  target: copilot
   value: .agents/skills/git-commit
   runtime: null
   scope: project
@@ -968,6 +1088,24 @@ deployments:
   - github/awesome-copilot/skills/git-commit
   active_owner: github/awesome-copilot/skills/git-commit
   content_hash: sha256:2ba71a0d5ba0add9f8414567d2f54906def78ea843e3c05f3791e485a1e82e3b
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/lefthook
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/lefthook/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:c9e39b9ddeea238d575a163add754a39e194d315c5ab83955ffb5059035cc435
 - kind: project-relative
   target: copilot
   value: .agents/skills/pixi
@@ -1177,6 +1315,33 @@ deployments:
   content_hash: sha256:d1a7b8e169b8aa84f211db4b1f49b3b8e7e04439351cdbfc38e5ba6aaac468bd
 - kind: project-relative
   target: copilot
+  value: .agents/skills/remember
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/remember/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:81474d245e93b9a06885cb5f07754355077c6ca2693fcec58e4234a487b15b64
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/remember/evals/evals.json
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:5ae6e237f14a52190ca5f09da146de1454d595860257b5008d6cda8850dc696f
+- kind: project-relative
+  target: copilot
   value: .agents/skills/skill-creator
   runtime: null
   scope: project
@@ -1348,6 +1513,24 @@ deployments:
   content_hash: sha256:3af8ae62c40c73ab712207436a0d9a981e845f25c5a7040229eb189cc8e45bb1
 - kind: project-relative
   target: copilot
+  value: .agents/skills/task
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: null
+- kind: project-relative
+  target: copilot
+  value: .agents/skills/task/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:bbb1bf79b41da2193cfef9e6652ea370c5cbaf71bca5b7473042bf8ab3a08326
+- kind: project-relative
+  target: copilot
   value: .github/hooks/brads-forge-memory.json
   runtime: null
   scope: project
@@ -1400,231 +1583,6 @@ deployments:
   - .
   active_owner: .
   content_hash: sha256:a8c672bb6cc8f68ac33e8459991e3c1310db7e023ab21f8c48ebcdbac035e041
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/adr
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/adr/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:25a705c22de910ae0626328dc6efb241313cb77ccb116e8e0675740206cfea27
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/adr/references/adr-template-minimal.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:fdacd20ca99df002451fa8724e7b0b204c252604b586fafbfb60bbbf28a47a9f
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/adr/references/adr-template.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:1dd2cbf38d24ceb5f7248b2e91358c8186ea6c318f036aa29b7e039c09f0cafb
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/apm
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/apm/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:2a467a2b87a4cc4d44859790f77f824165e77b61077017d25f9db95d124130c1
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/cocogitto
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/cocogitto/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:3ed9d814f412e60f9d3d41e8aa84f54e66d97ce006fc9a1b24bea65ee6382ac5
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/cocogitto/references/changelog-templates.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:e6404f92f068281f7b718c119e67b5109e8d3bc3102bbf301bd4159f02bb46f9
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/cocogitto/references/config-reference.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:9a7af8520dca48ff5e600d1025ef248434d729525acfd7dac62c42d859475764
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/forge-recipe
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/forge-recipe/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:844ae68f6c7f19307aa57b29a0050159aef526ec9de1f2e27eadc56c8c45d8f5
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/forge-recipe/references/plan-template.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:c4351d2e596b2375e2c5e3cad406ee0caa44f3a8fd8280718686fd86065681bf
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/forge-recipe/references/recipe-dsl-reference.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:13e75aaa60fbf0015c96b13407a2c685b88045d664491daf7c776a197e7ca390
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/forge-recipe/references/recipe-examples.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:543c3b3b09fc5750f28a53f05c2f8a14765fe0ecb96b96712fa70a9d309a27ec
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/forget
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/forget/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:5577451c0c8777b7da1ac0118cf00486f58f7c6be3f79709617b102915250953
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/forget/evals/evals.json
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:43ae5c13fc87133f44a0751628eb1f8ce82abe18a91865112acefa31269b1a0d
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/lefthook
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/lefthook/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:c9e39b9ddeea238d575a163add754a39e194d315c5ab83955ffb5059035cc435
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/remember
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/remember/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:81474d245e93b9a06885cb5f07754355077c6ca2693fcec58e4234a487b15b64
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/remember/evals/evals.json
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:5ae6e237f14a52190ca5f09da146de1454d595860257b5008d6cda8850dc696f
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/task
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: legacy
-  value: .agents/skills/task/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:bbb1bf79b41da2193cfef9e6652ea370c5cbaf71bca5b7473042bf8ab3a08326
 - kind: uri
   target: lsp
   value: deno
@@ -1651,7 +1609,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: null
+  content_hash: sha256:c546ddc232d3314e4a1b386de3471f0338a24cbe47fb754884f3849b67d24c5d
 - kind: uri
   target: mcp
   value: workspace-memory
@@ -1660,7 +1618,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: null
+  content_hash: sha256:a7c1c367336122878c1fa37d74d900975ed68c94c246dff59747a959ed99a0e2
 - kind: uri
   target: mcp
   value: user-memory
@@ -1669,7 +1627,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: null
+  content_hash: sha256:c546ddc232d3314e4a1b386de3471f0338a24cbe47fb754884f3849b67d24c5d
 - kind: uri
   target: mcp
   value: workspace-memory
@@ -1678,7 +1636,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: null
+  content_hash: sha256:a7c1c367336122878c1fa37d74d900975ed68c94c246dff59747a959ed99a0e2
 mcp_servers:
 - user-memory
 - workspace-memory
@@ -1760,11 +1718,6 @@ local_deployed_files:
 - .agents/skills/remember/evals/evals.json
 - .agents/skills/task
 - .agents/skills/task/SKILL.md
-- .claude/rules/apm.md
-- .claude/rules/code-comments.md
-- .claude/rules/git.md
-- .claude/rules/pixi.md
-- .claude/rules/task.md
 - .claude/skills/adr
 - .claude/skills/adr/SKILL.md
 - .claude/skills/adr/references/adr-template-minimal.md
@@ -1806,7 +1759,7 @@ local_deployed_file_hashes:
   .agents/skills/cocogitto/references/config-reference.md: sha256:9a7af8520dca48ff5e600d1025ef248434d729525acfd7dac62c42d859475764
   .agents/skills/forge-recipe/SKILL.md: sha256:844ae68f6c7f19307aa57b29a0050159aef526ec9de1f2e27eadc56c8c45d8f5
   .agents/skills/forge-recipe/references/plan-template.md: sha256:c4351d2e596b2375e2c5e3cad406ee0caa44f3a8fd8280718686fd86065681bf
-  .agents/skills/forge-recipe/references/recipe-dsl-reference.md: sha256:13e75aaa60fbf0015c96b13407a2c685b88045d664491daf7c776a197e7ca390
+  .agents/skills/forge-recipe/references/recipe-dsl-reference.md: sha256:52cb27dd8c0da97a59202d834642a2647aa13ee9b3c52b35255faf5e5f448386
   .agents/skills/forge-recipe/references/recipe-examples.md: sha256:543c3b3b09fc5750f28a53f05c2f8a14765fe0ecb96b96712fa70a9d309a27ec
   .agents/skills/forget/SKILL.md: sha256:5577451c0c8777b7da1ac0118cf00486f58f7c6be3f79709617b102915250953
   .agents/skills/forget/evals/evals.json: sha256:43ae5c13fc87133f44a0751628eb1f8ce82abe18a91865112acefa31269b1a0d
@@ -1814,11 +1767,6 @@ local_deployed_file_hashes:
   .agents/skills/remember/SKILL.md: sha256:81474d245e93b9a06885cb5f07754355077c6ca2693fcec58e4234a487b15b64
   .agents/skills/remember/evals/evals.json: sha256:5ae6e237f14a52190ca5f09da146de1454d595860257b5008d6cda8850dc696f
   .agents/skills/task/SKILL.md: sha256:bbb1bf79b41da2193cfef9e6652ea370c5cbaf71bca5b7473042bf8ab3a08326
-  .claude/rules/apm.md: sha256:f08a103f2fbca6997396775cc0186cd0cb67217850bf52a5acd07d7eb789e653
-  .claude/rules/code-comments.md: sha256:f5816810f475ef357a24ad25b5f81e0bce025c614629233dd452f626c9770de5
-  .claude/rules/git.md: sha256:4ca5dbed6b8606f013ff6c423f53aeb3173da12a8c463f9b86ecf4f3aba31a3f
-  .claude/rules/pixi.md: sha256:ca0304e39d8e92ace7c5006850c1a464398c8c21c7a8cfc21af58ccc4a721ecf
-  .claude/rules/task.md: sha256:f9f545a15d53f86954ea1a141dd4170f4e8afb6504590d6c78fb9b9a57c8ac57
   .claude/skills/adr/SKILL.md: sha256:25a705c22de910ae0626328dc6efb241313cb77ccb116e8e0675740206cfea27
   .claude/skills/adr/references/adr-template-minimal.md: sha256:fdacd20ca99df002451fa8724e7b0b204c252604b586fafbfb60bbbf28a47a9f
   .claude/skills/adr/references/adr-template.md: sha256:1dd2cbf38d24ceb5f7248b2e91358c8186ea6c318f036aa29b7e039c09f0cafb
@@ -1828,7 +1776,7 @@ local_deployed_file_hashes:
   .claude/skills/cocogitto/references/config-reference.md: sha256:9a7af8520dca48ff5e600d1025ef248434d729525acfd7dac62c42d859475764
   .claude/skills/forge-recipe/SKILL.md: sha256:844ae68f6c7f19307aa57b29a0050159aef526ec9de1f2e27eadc56c8c45d8f5
   .claude/skills/forge-recipe/references/plan-template.md: sha256:c4351d2e596b2375e2c5e3cad406ee0caa44f3a8fd8280718686fd86065681bf
-  .claude/skills/forge-recipe/references/recipe-dsl-reference.md: sha256:13e75aaa60fbf0015c96b13407a2c685b88045d664491daf7c776a197e7ca390
+  .claude/skills/forge-recipe/references/recipe-dsl-reference.md: sha256:52cb27dd8c0da97a59202d834642a2647aa13ee9b3c52b35255faf5e5f448386
   .claude/skills/forge-recipe/references/recipe-examples.md: sha256:543c3b3b09fc5750f28a53f05c2f8a14765fe0ecb96b96712fa70a9d309a27ec
   .claude/skills/forget/SKILL.md: sha256:5577451c0c8777b7da1ac0118cf00486f58f7c6be3f79709617b102915250953
   .claude/skills/forget/evals/evals.json: sha256:43ae5c13fc87133f44a0751628eb1f8ce82abe18a91865112acefa31269b1a0d
