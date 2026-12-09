@@ -215,7 +215,19 @@ async function buildPackage(
   console.log(`Written ${recipeYamlPath}`);
 
   if (build) {
-    await $`rattler-build build -r ${recipeYamlPath} --target-platform ${targetPlatform} --test native --no-include-recipe -c https://prefix.dev/${channel} -c conda-forge`;
+    const testMode = r.getTestMode(buildVariant);
+    await $`rattler-build build -r ${recipeYamlPath} --target-platform ${targetPlatform} --test ${testMode} --no-include-recipe -c https://prefix.dev/${channel} -c conda-forge`;
+    if (testMode === "skip") {
+      console.log(`Tests skipped for ${variantString}`);
+      const ghaSummary = Deno.env.get("GITHUB_STEP_SUMMARY");
+      if (ghaSummary) {
+        await Deno.writeTextFile(
+          ghaSummary,
+          `- :warning: \`${variantString}\`: **tests skipped** _(variant is not runnable on the build host)_\n`,
+          { append: true },
+        );
+      }
+    }
   }
 
   if (upload) {

@@ -31,6 +31,13 @@ Deno.test("variants are inferred from the sources keyed by variant", async () =>
   assertEquals(await r.getPlatforms(), ["linux-64", "osx-arm64"]);
 });
 
+Deno.test("variant tests run natively unless the variant skips them", () => {
+  const r = recipe({ variants: { gnu: {}, musl: { downPrioritize: 1, test: "skip" } } });
+  assertEquals(r.getTestMode("gnu"), "native");
+  assertEquals(r.getTestMode("musl"), "skip");
+  assertEquals(r.getTestMode(), "native");
+});
+
 Deno.test("a variant is mapped with its own sources, build string & priority", async () => {
   const r = recipe({
     requirements: ({ variant }) => ({ run: variant === "gnu" ? ["__glibc >=2.17"] : [] }),

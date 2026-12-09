@@ -45,6 +45,14 @@ export const BuildVariant = z.object({
    * @see https://rattler.build/latest/reference/recipe_file/#build-section
    */
   downPrioritize: z.number().int().positive().optional(),
+
+  /**
+   * How the variant's tests are run. Defaults to `native`, which runs them on the build host.
+   *
+   * Use `skip` for a variant whose binaries can not run on the build host, eg: a musl build
+   * that is dynamically linked against musl libc, when the host is glibc.
+   */
+  test: z.enum(["native", "skip"]).optional(),
 });
 
 export const RecipeProps = z.object({

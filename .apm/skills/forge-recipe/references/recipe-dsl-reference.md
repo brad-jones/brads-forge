@@ -53,13 +53,17 @@ requirements: (ctx) => ({
 }),
 ```
 
-| `BuildVariant` field | Type         | Description                                                                                                             |
-| -------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| `platforms`          | `Platform[]` | Platforms the variant is built for. Inferred from sources keyed by variant, otherwise every platform                    |
-| `downPrioritize`     | `number`     | Makes the solver prefer the platform's other variants over this one when more than one can be installed (higher = less) |
+| `BuildVariant` field | Type                 | Description                                                                                                             |
+| -------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `platforms`          | `Platform[]`         | Platforms the variant is built for. Inferred from sources keyed by variant, otherwise every platform                    |
+| `downPrioritize`     | `number`             | Makes the solver prefer the platform's other variants over this one when more than one can be installed (higher = less) |
+| `test`               | `"native" \| "skip"` | How the variant's tests run. `native` (default) runs them on the build host, `skip` does not run them                   |
 
 - Each variant is published with the build string `<variant>_h<hash>_<build number>`, so `build.string` can not be set
   on a recipe with variants. Consumers pick one explicitly with eg: `rustup = { version = "*", build = "musl*" }`.
+- A musl binary that is dynamically linked against musl libc (eg: wasm-tools' `*-musl` assets, which are Alpine builds)
+  can not run on a glibc build host, so its test fails. Set `test: "skip"` on that variant. Statically linked musl
+  binaries run anywhere and should keep the default. Check with `file <binary>` / `readelf -l <binary>`.
 - The solver chooses between variants on its own, so a variant that only works on some systems needs a run requirement
   on a virtual package (eg: `__glibc`) for the solver to skip it elsewhere.
 - `build.func`, `tests.func` & a `requirements` function get the variant being built as `ctx.variant`.

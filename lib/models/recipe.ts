@@ -214,6 +214,13 @@ export class Recipe {
     return variants;
   }
 
+  /**
+   * Returns how the tests of the given build variant are to be run, see `BuildVariant.test`.
+   */
+  getTestMode(variant?: string): "native" | "skip" {
+    return (variant && this.props.variants?.[variant]?.test) || "native";
+  }
+
   async #mapRecipe(targetPlatform?: Platform, execCtx?: RecipeExecCtx, variant?: string) {
     if (targetPlatform) {
       const variants = await this.getVariants(targetPlatform);
