@@ -44,7 +44,7 @@ tasks:
     cmds:
       # Claude Code Remote provides MCP servers through claude.ai connectors and
       # can't use the generated LSP config, so only install the APM packages there.
-      - apm install {{if .APM_TARGET}}--target {{.APM_TARGET}}{{end}} {{if eq .CLAUDE_CODE_REMOTE "true"}}--only apm{{end}}
+      - apm install {{if .APM_TARGET}}--target {{.APM_TARGET}} --no-frozen{{end}} {{if eq .CLAUDE_CODE_REMOTE "true"}}--only apm{{end}}
       - apm compile --clean {{if .APM_TARGET}}--target {{.APM_TARGET}}{{end}}
 
   update:
