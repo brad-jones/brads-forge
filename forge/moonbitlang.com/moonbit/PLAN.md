@@ -23,11 +23,14 @@ The toolchain is what upstream's `https://cli.moonbitlang.com/install/unix.sh` a
 ## Version Source
 
 Tags of <https://github.com/moonbitlang/moonbit-compiler>, via `r.latestGithubTag`. Tags look like `v0.10.15+943464bfa`,
-i.e. a semver plus the compiler commit as build metadata. The default tag filter already drops the `-nightly` tags.
+i.e. a semver plus the compiler commit as build metadata. Release candidates (`v1.0.0-rc2+ca74ebe6d`) are published as
+regular releases, so a custom `tagFilter` accepts stable and `-rcN` tags but not the `-nightly` ones (the default filter
+drops every tag containing a `-`).
 
 - **raw** is the tag minus its leading `v` (`0.10.15+943464bfa`), which is what the download URLs use.
 - **semver** drops the build metadata (`0.10.15`). Upstream has occasionally re-tagged the same version with a second
-  commit (e.g. two `v0.10.11+...` tags); only one of them is packaged.
+  commit (e.g. two `v0.10.11+...` tags); only one of them is packaged. A release candidate is written in its conda form
+  (`1.0.0rc2`), as rattler-build can't resolve `1.0.0-rc2` as a test spec. It sorts before the eventual `1.0.0`.
 
 Tags are pushed before binaries are uploaded for some old versions (e.g. `0.10.6` has no downloads), but only the latest
 version is ever built.

@@ -29,8 +29,10 @@ export default new r.Recipe({
   name: "moonbit",
   version: async () => {
     // Tags look like v0.10.15+943464bfa, the build metadata being the compiler commit.
-    const { raw } = await r.latestGithubTag({ owner, repo })();
-    return { raw: raw.replace(/^v/, ""), semver: r.coerceSemVer(raw.split("+")[0]) };
+    // Release candidates (v1.0.0-rc2+...) are published as regular releases; the -nightly tags are not.
+    const { raw } = await r.latestGithubTag({ owner, repo, tagFilter: /^v\d+\.\d+\.\d+(-rc\d*)?\+[0-9a-f]+$/ })();
+    // The conda form of a prerelease has no hyphen, rattler-build can't resolve `1.0.0-rc2` as a test spec.
+    return { raw: raw.replace(/^v/, ""), semver: r.coerceSemVer(raw.split("+")[0])?.replace("-rc", "rc") };
   },
   sources: async (tag) => {
     const version = encodeURIComponent(tag);
@@ -110,7 +112,7 @@ export default new r.Recipe({
       const moon = r.path.join(bin, exe("moon"));
       const moonc = r.path.join(bin, exe("moonc"));
 
-      if (r.coerceSemVer((await r.$`${moonc} -v`.text()).split("+")[0]) !== pkgVersion) {
+      if (r.coerceSemVer((await r.$`${moonc} -v`.text()).split("+")[0])?.replace("-rc", "rc") !== pkgVersion) {
         throw new Error(`unexpected version returned from moonc`);
       }
 
