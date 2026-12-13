@@ -12,7 +12,7 @@ export default new r.Recipe({
         owner,
         repo,
         osMap: { osx: "darwin", win: "windows" },
-        archMap: { "64": "x64", "arm64": "arm64" },
+        archMap: { "64": "x64", "aarch64": "arm64", "arm64": "arm64" },
         fileName: (_, os, arch) => `openspec-${os}-${arch}${suffix}.${os === "windows" ? "zip" : "tar.gz"}`,
       })(tag);
     const gnu = await assets("");
