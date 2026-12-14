@@ -51,7 +51,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libstdcxx-16.2.0-h934c35e_8.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libuuid-2.42.4-hcfc3c73_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/libzlib-1.3.2-hc0fcb76_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/multidict-7.2.1-py314hd42368d_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/multidict-7.2.1-py314h09bf497_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/ncurses-6.6-hdb14827_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/openssl-3.6.5-h781a0a9_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/patchelf-0.19.3-hee9eb32_0.conda
@@ -150,7 +150,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libstdcxx-16.2.0-hef695bb_8.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libuuid-2.42.4-hd6fdeab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/libzlib-1.3.2-hef77f89_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/multidict-7.2.1-py314h96efe57_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/multidict-7.2.1-py314h0a9312d_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/ncurses-6.6-h2b6f883_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/openssl-3.6.5-he6ad1d5_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/patchelf-0.19.3-hfb11796_0.conda
@@ -300,7 +300,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/libpython-3.14.11-h459496c_100_cp314.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/libsqlite-3.55.0-h1c5d342_100.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/libzlib-1.3.2-ha1762fc_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-64/multidict-7.2.1-py314hb57cd1b_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-64/multidict-7.2.1-py314h5022bc4_2.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/ncurses-6.6-hcc0dc9a_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/openssl-3.6.5-h332eb6d_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/propcache-0.5.4-py314h0df259e_3.conda
@@ -391,7 +391,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libpython-3.14.11-h0af5753_100_cp314.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libsqlite-3.55.0-hcf5279c_100.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libzlib-1.3.2-hd9a3630_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/multidict-7.2.1-py314h538dc12_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/multidict-7.2.1-py314h075f78a_2.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/ncurses-6.6-he64c551_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/openssl-3.6.5-h55eecbc_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/propcache-0.5.4-py314haf53d71_3.conda
@@ -484,7 +484,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/libpython-3.14.11-h33ed8cb_100_cp314.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/libsqlite-3.55.0-h6990d8e_100.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/libzlib-1.3.2-h6590445_4.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/multidict-7.2.1-py314h2359020_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/multidict-7.2.1-py314hbc6e97b_2.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/openssl-3.6.5-hf411b9b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/propcache-0.5.4-py314h2359020_3.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pydantic-core-2.50.5-py314h4ff6afe_0.conda
@@ -761,19 +761,18 @@ packages:
     - libzlib >=1.3.2,<2.0a0
   size: 64244
   timestamp: 1796315740249
-- conda: https://conda.anaconda.org/conda-forge/linux-64/multidict-7.2.1-py314hd42368d_1.conda
-  sha256: 81dd05bae1c439201a3a72e383d97396fa287dc46719f1e26e4f2d2343178941
-  md5: b997423cf1113ed69728ef6b32890cba
+- conda: https://conda.anaconda.org/conda-forge/linux-64/multidict-7.2.1-py314h09bf497_2.conda
+  sha256: b4109bee93780cda7e24351b22e91bad6749875b6bd53bcf3551195ed0fbb8ff
+  md5: 605b889c4a345ad6b90d3c550e1b1ea8
   depends:
   - __glibc >=2.17,<3.0.a0
   - libgcc >=15
   - python >=3.14,<3.15.0a0
   - python_abi 3.14.* *_cp314
   license: Apache-2.0
-  license_family: APACHE
   run_exports: {}
-  size: 282831
-  timestamp: 1794480700638
+  size: 283511
+  timestamp: 1797205125541
 - conda: https://conda.anaconda.org/conda-forge/linux-64/ncurses-6.6-hdb14827_1.conda
   sha256: 5d46557214ed184381dafe835b7c94a474a1c3b307a08a250b1ea4779b44ffb3
   md5: ee6c0cd80a60961a1f48aa3e0b91f986
@@ -1231,18 +1230,17 @@ packages:
     - libzlib >=1.3.2,<2.0a0
   size: 71996
   timestamp: 1796315771932
-- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/multidict-7.2.1-py314h96efe57_1.conda
-  sha256: de429f4f9029005f6a84d8c339ff81e7b77067931221899d4b0279aacc7656df
-  md5: 4da75d44aa4f3f65f5d1e69969b1e3f4
+- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/multidict-7.2.1-py314h0a9312d_2.conda
+  sha256: 1fb536adb301fd34bd4b07cf5adc524cfa2308954d372533b130d836321a86f6
+  md5: 0883d034974978c5fc403e404775b3b5
   depends:
   - libgcc >=15
   - python >=3.14,<3.15.0a0
   - python_abi 3.14.* *_cp314
   license: Apache-2.0
-  license_family: APACHE
   run_exports: {}
-  size: 284116
-  timestamp: 1794480544735
+  size: 284865
+  timestamp: 1797205116190
 - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/ncurses-6.6-h2b6f883_1.conda
   sha256: d69a04914139627f0a6bfd19412d6c7f1e37edc896af84a6011e07e8bc1e69fa
   md5: c3b4349171ca987ff33a1de61f7b3f96
@@ -1667,6 +1665,7 @@ packages:
   - python >=3.11
   - python
   license: MIT
+  license_family: MIT
   run_exports: {}
   size: 191375
   timestamp: 1797154748519
@@ -2422,18 +2421,17 @@ packages:
     - libzlib >=1.3.2,<2.0a0
   size: 59298
   timestamp: 1796316104139
-- conda: https://conda.anaconda.org/conda-forge/osx-64/multidict-7.2.1-py314hb57cd1b_1.conda
-  sha256: e9fd6332be6da0381ad86fc1bccdd8dbfaabaf1b91ec0c33238f7bd3e764eafc
-  md5: 04312ff421a642465af379673c866a81
+- conda: https://conda.anaconda.org/conda-forge/osx-64/multidict-7.2.1-py314h5022bc4_2.conda
+  sha256: 184e3fd5b584baa7f1896840c207d11083af0aff79be784b9947b38b704dc983
+  md5: 42833bb701bd265dab7d80bcd3e82c9b
   depends:
   - __osx >=11.0
   - python >=3.14,<3.15.0a0
   - python_abi 3.14.* *_cp314
   license: Apache-2.0
-  license_family: APACHE
   run_exports: {}
-  size: 255099
-  timestamp: 1794480933701
+  size: 254091
+  timestamp: 1797205279564
 - conda: https://conda.anaconda.org/conda-forge/osx-64/ncurses-6.6-hcc0dc9a_1.conda
   sha256: 12c1d676b9a0e8109b576672519312c5428308f3f3d7706f8717e2f536d5d9e7
   md5: 88a79390f87c8f3334b9999a892e78d4
@@ -2800,18 +2798,17 @@ packages:
     - libzlib >=1.3.2,<2.0a0
   size: 48796
   timestamp: 1796316255728
-- conda: https://conda.anaconda.org/conda-forge/osx-arm64/multidict-7.2.1-py314h538dc12_1.conda
-  sha256: c7fb402bdef657e6bc6ff3b5c6afc34de62bb84180d6892e79722c70d79b8a04
-  md5: 30a26a930567edaecfa3ce365ce9886d
+- conda: https://conda.anaconda.org/conda-forge/osx-arm64/multidict-7.2.1-py314h075f78a_2.conda
+  sha256: afb2b654cf35fcbf47a0d29fbd5aedfa949f7253ffa77358cf40d62c1b31037b
+  md5: a015a645f9f9af276185d40f64d00c75
   depends:
   - __osx >=11.0
   - python >=3.14,<3.15.0a0
   - python_abi 3.14.* *_cp314
   license: Apache-2.0
-  license_family: APACHE
   run_exports: {}
-  size: 250827
-  timestamp: 1794480533069
+  size: 250936
+  timestamp: 1797205124043
 - conda: https://conda.anaconda.org/conda-forge/osx-arm64/ncurses-6.6-he64c551_1.conda
   sha256: 7024a48c8c0d0114ed4ab53c76bf9275d50e91ba7cea367a9aead638d3c29c68
   md5: 3dfa0d0316dc246cd44937a557de4501
@@ -3194,20 +3191,19 @@ packages:
     - libzlib >=1.3.2,<2.0a0
   size: 58893
   timestamp: 1796315843908
-- conda: https://conda.anaconda.org/conda-forge/win-64/multidict-7.2.1-py314h2359020_1.conda
-  sha256: dd8f67208f3f64e91481850cebd41321d03e8d50825d0ffe8e5150878a4b1a69
-  md5: 0c82be352e50b18985a823919a8a2e49
+- conda: https://conda.anaconda.org/conda-forge/win-64/multidict-7.2.1-py314hbc6e97b_2.conda
+  sha256: ccd7c7a313dab5b88441e471b85e101119a61a89083ca647ab9578aa77d2c957
+  md5: 6d763b14224f751c082524b2a72dcc2b
   depends:
   - python >=3.14,<3.15.0a0
   - python_abi 3.14.* *_cp314
   - ucrt >=10.0.20348.0
   - vc >=14.3,<15
-  - vc14_runtime >=14.44.35208
+  - vc14_runtime >=14.44.35211
   license: Apache-2.0
-  license_family: APACHE
   run_exports: {}
-  size: 249689
-  timestamp: 1794480661278
+  size: 250908
+  timestamp: 1797205138950
 - conda: https://conda.anaconda.org/conda-forge/win-64/openssl-3.6.5-hf411b9b_0.conda
   sha256: bc44625e0c6d83f3e02b5f6adc01e0e3ca7001d3d94e24959591a57f5a011b9a
   md5: f002ec2237836867bfd3d1299a6005da
