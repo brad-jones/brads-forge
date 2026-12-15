@@ -40,7 +40,7 @@
     "jsr:@std/text@^1.0.19": "1.1.0",
     "jsr:@std/toml@^1.0.11": "1.0.11",
     "jsr:@std/yaml@^1.3.0": "1.3.0",
-    "jsr:@zip-js/zip-js@^2.25.1": "2.25.1",
+    "jsr:@zip-js/zip-js@^2.27.0": "2.27.0",
     "npm:@modelcontextprotocol/sdk@^1.32.2": "1.32.2_zod@4.6.7",
     "npm:@modelcontextprotocol/server-memory@^2.2.3": "2.2.3",
     "npm:@octokit/plugin-paginate-rest@16": "16.0.0_@octokit+core@7.0.8",
@@ -235,8 +235,8 @@
     "@std/yaml@1.3.0": {
       "integrity": "b250103854378b8b36cbff0fe95aec017d3d9ce86b489c67605180c602fb4922"
     },
-    "@zip-js/zip-js@2.25.1": {
-      "integrity": "e45b22dfadf10fca10df016e34f2216c5cf6120356a0ebae23f2088878fde7ed"
+    "@zip-js/zip-js@2.27.0": {
+      "integrity": "340ed66d37e99564be49819028f1a501c92cb45c4c89ac24a92b99e680194a07"
     }
   },
   "npm": {
@@ -1040,7 +1040,7 @@
       "jsr:@std/semver@^1.0.8",
       "jsr:@std/toml@^1.0.11",
       "jsr:@std/yaml@^1.3.0",
-      "jsr:@zip-js/zip-js@^2.25.1",
+      "jsr:@zip-js/zip-js@^2.27.0",
       "npm:@modelcontextprotocol/sdk@^1.32.2",
       "npm:@modelcontextprotocol/server-memory@^2.2.3",
       "npm:@octokit/plugin-paginate-rest@16",
