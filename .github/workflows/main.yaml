@@ -37,9 +37,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { targets: [linux-32, linux-64, linux-aarch64], os: ubuntu-latest }
-          - { targets: [win-32, win-64, win-arm64], os: windows-latest }
-          - { targets: [osx-64], os: macos-15-intel }
+          - { targets: [linux-32, linux-64], os: ubuntu-latest }
+          - { targets: [linux-aarch64], os: ubuntu-26.04-arm }
+          - { targets: [win-32, win-64], os: windows-latest }
+          - { targets: [win-arm64], os: windows-11-arm }
+          - { targets: [osx-64], os: macos-26-intel }
           - { targets: [osx-arm64], os: macos-latest }
     steps:
       - name: ⬇️ Git Checkout
@@ -69,9 +71,10 @@ jobs:
       matrix:
         include:
           - { target: linux-64, os: ubuntu-latest }
-          - { target: linux-aarch64, os: ubuntu-24.04-arm }
+          - { target: linux-aarch64, os: ubuntu-26.04-arm }
           - { target: win-64, os: windows-latest }
-          - { target: osx-64, os: macos-15-intel }
+          - { target: win-arm64, os: windows-11-arm }
+          - { target: osx-64, os: macos-26-intel }
           - { target: osx-arm64, os: macos-latest }
     steps:
       - name: ⬇️ Git Checkout
