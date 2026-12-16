@@ -1,0 +1,129 @@
+diff --git a/pkg/cmd/extension/extension.go b/pkg/cmd/extension/extension.go
+index f30bf63..2d2d2e7 100644
+--- a/pkg/cmd/extension/extension.go
++++ b/pkg/cmd/extension/extension.go
+@@ -27,6 +27,7 @@ const (
+ type Extension struct {
+ 	path       string
+ 	kind       ExtensionKind
++	onPath     bool
+ 	gitClient  gitClient
+ 	httpClient *http.Client
+ 
+diff --git a/pkg/cmd/extension/manager.go b/pkg/cmd/extension/manager.go
+index 312a699..75413c1 100644
+--- a/pkg/cmd/extension/manager.go
++++ b/pkg/cmd/extension/manager.go
+@@ -45,6 +45,7 @@ const darwinAmd64 = "darwin-amd64"
+ type Manager struct {
+ 	dataDir    func() string
+ 	updateDir  func() string
++	pathEnv    func() string
+ 	lookPath   func(string) (string, error)
+ 	findSh     func() (string, error)
+ 	newCommand func(string, ...string) *exec.Cmd
+@@ -63,6 +64,9 @@ func NewManager(ios *iostreams.IOStreams, gc *git.Client, ghPath string) *Manage
+ 		updateDir: func() string {
+ 			return filepath.Join(config.StateDir(), "extensions")
+ 		},
++		pathEnv: func() string {
++			return os.Getenv("PATH")
++		},
+ 		lookPath:   safeexec.LookPath,
+ 		findSh:     findsh.Find,
+ 		newCommand: exec.Command,
+@@ -115,7 +119,7 @@ func (m *Manager) Dispatch(args []string, stdin io.Reader, stdout, stderr io.Wri
+ 
+ 	var externalCmd *exec.Cmd
+ 
+-	if ext.IsBinary() || runtime.GOOS != "windows" {
++	if ext.IsBinary() || ext.onPath || runtime.GOOS != "windows" {
+ 		externalCmd = m.newCommand(exe, forwardArgs...)
+ 	} else if runtime.GOOS == "windows" {
+ 		// Dispatch all extension calls through the `sh` interpreter to support executable files with a
+@@ -151,7 +155,7 @@ func (m *Manager) List() []extensions.Extension {
+ func (m *Manager) list(includeMetadata bool) ([]*Extension, error) {
+ 	dir := m.installDir()
+ 	entries, err := os.ReadDir(dir)
+-	if err != nil {
++	if err != nil && !os.IsNotExist(err) {
+ 		return nil, err
+ 	}
+ 
+@@ -195,6 +199,8 @@ func (m *Manager) list(includeMetadata bool) ([]*Extension, error) {
+ 		}
+ 	}
+ 
++	results = append(results, m.listFromPath(results)...)
++
+ 	if includeMetadata {
+ 		m.populateLatestVersions(results)
+ 	}
+@@ -202,6 +208,67 @@ func (m *Manager) list(includeMetadata bool) ([]*Extension, error) {
+ 	return results, nil
+ }
+ 
++// listFromPath discovers `gh-*` executables on PATH, git style, so that extensions
++// installed by other package managers can be dispatched without `gh extension install`.
++// Extensions already in the install dir, and earlier PATH entries, take precedence.
++// See https://github.com/cli/cli/issues/7209
++func (m *Manager) listFromPath(installed []*Extension) []*Extension {
++	if m.pathEnv == nil {
++		return nil
++	}
++
++	seen := make(map[string]struct{}, len(installed))
++	for _, ext := range installed {
++		seen[ext.Name()] = struct{}{}
++	}
++
++	var results []*Extension
++	for _, dir := range filepath.SplitList(m.pathEnv()) {
++		// Relative entries would resolve against the working directory, which is unsafe.
++		if !filepath.IsAbs(dir) {
++			continue
++		}
++		entries, err := os.ReadDir(dir)
++		if err != nil {
++			continue
++		}
++		for _, f := range entries {
++			fileName := f.Name()
++			if !strings.HasPrefix(fileName, "gh-") {
++				continue
++			}
++			extPath := filepath.Join(dir, fileName)
++			if runtime.GOOS == "windows" {
++				// Only .exe files can be executed directly, other PATHEXT types would need a shell.
++				// The suffix is dropped so Name() matches; exec resolves it again via PATHEXT.
++				if !strings.EqualFold(filepath.Ext(fileName), ".exe") {
++					continue
++				}
++				extPath = strings.TrimSuffix(extPath, filepath.Ext(fileName))
++			}
++			if !isExecutableFile(filepath.Join(dir, fileName)) {
++				continue
++			}
++			ext := &Extension{path: extPath, kind: LocalKind, onPath: true}
++			if _, ok := seen[ext.Name()]; ok {
++				continue
++			}
++			seen[ext.Name()] = struct{}{}
++			results = append(results, ext)
++		}
++	}
++
++	return results
++}
++
++func isExecutableFile(p string) bool {
++	info, err := os.Stat(p)
++	if err != nil || !info.Mode().IsRegular() {
++		return false
++	}
++	return runtime.GOOS == "windows" || info.Mode().Perm()&0111 != 0
++}
++
+ func (m *Manager) populateLatestVersions(exts []*Extension) {
+ 	var wg sync.WaitGroup
+ 	for _, ext := range exts {
