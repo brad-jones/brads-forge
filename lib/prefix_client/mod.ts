@@ -33,18 +33,13 @@ export interface VariantDetails {
 
 export class PrefixClient {
   #token: string;
-  #restBaseUrl: string;
   #gqlBaseUrl: string;
 
-  constructor({ token, restBaseUrl, gqlBaseUrl }: { token?: string; restBaseUrl?: string; gqlBaseUrl?: string } = {}) {
+  constructor({ token, gqlBaseUrl }: { token?: string; gqlBaseUrl?: string } = {}) {
     this.#token = token ?? Deno.env.get("PREFIX_TOKEN") ?? "";
     if (this.#token === "") {
       throw new Error("token is empty");
     }
-
-    this.#restBaseUrl = restBaseUrl ??
-      Deno.env.get("PREFIX_DEV_REST_ENDPOINT") ??
-      `https://prefix.dev/api/v1`;
 
     this.#gqlBaseUrl = gqlBaseUrl ??
       Deno.env.get("PREFIX_DEV_REST_ENDPOINT") ??
@@ -126,11 +121,29 @@ export class PrefixClient {
     }
   }
 
+  // The REST delete endpoint re-parses the filename into name/version/build and answers 404 for files whose
+  // version contains a dash (eg: nodejs-27.0.0-alpha.0.0.0-h703ef7a_0.conda), so delete via GraphQL instead.
   async deletePackage({ filename, platform, channel = DEFAULT_CHANNEL }: Package) {
-    await ky.delete(`${this.#restBaseUrl}/delete/${channel}/${platform}/${filename}`, {
-      headers: { "Authorization": `Bearer ${Deno.env.get("PREFIX_TOKEN")}` },
-      timeout: 120 * 1000,
-    });
+    const response = z.object({
+      data: z.object({ batchDeletePackageVariants: z.boolean() }).nullable(),
+      errors: z.array(z.object({ message: z.string() })).optional(),
+    }).parse(
+      await ky.post(this.#gqlBaseUrl, {
+        headers: { "Authorization": `Bearer ${this.#token}` },
+        timeout: 120 * 1000,
+        json: {
+          query: `mutation ($channel: String!, $entries: [PackageVariantInput!]!) {
+              batchDeletePackageVariants(channelName: $channel, entries: $entries)
+            }`,
+          variables: { channel, entries: [{ subdir: platform, filename }] },
+        },
+      }).json(),
+    );
+
+    if (response.errors?.length || !response.data?.batchDeletePackageVariants) {
+      const reason = response.errors?.map((_) => _.message).join(", ") ?? "unknown error";
+      throw new Error(`failed to delete ${channel}/${platform}/${filename}: ${reason}`);
+    }
   }
 
   /**

@@ -1,4 +1,4 @@
-import { assertEquals } from "@std/assert";
+import { assertEquals, assertRejects } from "@std/assert";
 import { PrefixClient } from "./mod.ts";
 
 const published = [
@@ -34,4 +34,29 @@ Deno.test("variantExists still matches a package without a build variant", async
     _.variantExists({ name: "foo", version: "1.0.0", platform: "osx-arm64", buildNo: 2 })
   );
   assertEquals(exists, true);
+});
+
+Deno.test("deletePackage sends the filename verbatim and surfaces GraphQL errors", async () => {
+  const fetch = globalThis.fetch;
+  const bodies: unknown[] = [];
+  let reply: unknown = { data: { batchDeletePackageVariants: true } };
+  globalThis.fetch = async (input) => {
+    bodies.push(await (input as Request).json());
+    return Response.json(reply);
+  };
+  try {
+    const client = new PrefixClient({ token: "t", gqlBaseUrl: "https://prefix.test/graphql" });
+    const pkg = { channel: "c", platform: "linux-aarch64" as const, filename: "nodejs-27.0.0-alpha.0.0.0-h0_0.conda" };
+
+    await client.deletePackage(pkg);
+    assertEquals((bodies[0] as { variables: unknown }).variables, {
+      channel: "c",
+      entries: [{ subdir: "linux-aarch64", filename: "nodejs-27.0.0-alpha.0.0.0-h0_0.conda" }],
+    });
+
+    reply = { data: null, errors: [{ message: "Not found" }] };
+    await assertRejects(() => client.deletePackage(pkg), Error, "Not found");
+  } finally {
+    globalThis.fetch = fetch;
+  }
 });
