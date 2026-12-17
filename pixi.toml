@@ -21,6 +21,8 @@ dprint = ">=0.66.3,<0.67"
 lefthook = ">=2.3.2,<3"
 rattler-build = ">=0.81.0,<0.82"
 task = ">=3.55.0,<4"
+gh = ">=2.108.0,<3"
+gh-aw = ">=1.4.14,<2"
 
 [target.unix.dependencies]
 apm = ">=0.40.1,<0.41"
