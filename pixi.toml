@@ -1,6 +1,6 @@
 [workspace]
 channels = ["https://repo.prefix.dev/brads-forge", "conda-forge"]
-platforms = ["linux-64", "linux-aarch64", "win-64", "win-arm64", "osx-64", "osx-arm64"]
+platforms = ["linux-64", "linux-aarch64", "win-64", "osx-64", "osx-arm64"]
 
 [target.unix.activation.env]
 PATH = "$PIXI_PROJECT_ROOT/scripts:$PATH"
@@ -10,37 +10,14 @@ USER_MEMORY_FILE_PATH = "$HOME/.config/mcp-memory/memory.jsonl"
 PATH = "%PIXI_PROJECT_ROOT%\\scripts;%PATH%"
 USER_MEMORY_FILE_PATH = "%USERPROFILE%\\.config\\mcp-memory\\memory.jsonl"
 
-# Tools with no win-arm64 build come from the win-x64-tools environment & run
-# under Prism emulation. They're appended so native tools take precedence.
-[target.win-arm64.activation.env]
-PATH = "%PIXI_PROJECT_ROOT%\\scripts;%PATH%;%PIXI_PROJECT_ROOT%\\.pixi\\envs\\win-x64-tools\\Scripts;%PIXI_PROJECT_ROOT%\\.pixi\\envs\\win-x64-tools\\bin"
-
 [dependencies]
+apm = ">=0.40.1,<0.41"
+cocogitto = ">=7.0.0,<8"
 deno = ">=2.9.9,<2.10"
 dprint = ">=0.66.3,<0.67"
-lefthook = ">=2.3.2,<3"
-rattler-build = ">=0.81.0,<0.82"
-task = ">=3.55.0,<4"
 gh = ">=2.108.0,<3"
 gh-aw = ">=1.4.14,<2"
-
-[target.unix.dependencies]
-apm = ">=0.40.1,<0.41"
-cocogitto = ">=7.0.0,<8"
+lefthook = ">=2.3.2,<3"
 obscura = ">=0.2.9,<0.3"
-
-[target.win-64.dependencies]
-apm = ">=0.40.1,<0.41"
-cocogitto = ">=7.0.0,<8"
-obscura = ">=0.2.9,<0.3"
-
-[feature.win-x64-tools]
-platforms = ["win-64"]
-
-[feature.win-x64-tools.dependencies]
-apm = ">=0.40.1,<0.41"
-cocogitto = ">=7.0.0,<8"
-obscura = ">=0.2.9,<0.3"
-
-[environments]
-win-x64-tools = { features = ["win-x64-tools"], no-default-feature = true }
+rattler-build = ">=0.81.0,<0.82"
+task = ">=3.55.0,<4"

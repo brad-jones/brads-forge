@@ -10,17 +10,9 @@ tasks:
   init:
     desc: Setup dev env (anything that pixi can't install and setup for us).
     cmds:
-      - task: init:pixi
       - task: init:git
       - task: init:deno
       - task: init:apm
-
-  # The default environment's win-arm64 activation puts this environment on the
-  # PATH, but pixi only installs the environment it is activating.
-  init:pixi:
-    platforms: [windows/arm64]
-    cmds:
-      - pixi install -e win-x64-tools
 
   init:git:
     cmds:
