@@ -34,7 +34,10 @@ export default new r.Recipe({
     },
   },
   tests: {
-    func: async ({ pkgVersion }) => {
+    func: async ({ pkgVersion, targetPlatform }) => {
+      // The upstream osx-64 binary fails to load on macOS 26 hosts with
+      // "dyld: unsupported thread-local, larger than 4GB", so it can't be executed there.
+      if (targetPlatform === "osx-64") return;
       if (r.coerceSemVer(await r.$`copilot --version`.text().then((t) => t.trim())) !== pkgVersion) {
         throw new Error(`unexpected version returned from binary`);
       }
