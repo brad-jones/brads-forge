@@ -1,0 +1,109 @@
+{
+  "retrieved": "2026-10-07",
+  "cli_version": "0.71.1",
+  "documentation_ref": "v0.71.1",
+  "llms": {
+    "file": "llms.txt",
+    "source": "https://pixi.prefix.dev/latest/llms.txt",
+    "bytes": 8043
+  },
+  "documents": [
+    {
+      "file": "first-workspace.md",
+      "website": "https://pixi.prefix.dev/latest/first_workspace/",
+      "source": "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/first_workspace.md",
+      "lines": 203,
+      "bytes": 7019
+    },
+    {
+      "file": "manifest.md",
+      "website": "https://pixi.prefix.dev/latest/reference/pixi_manifest/",
+      "source": "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/reference/pixi_manifest.md",
+      "lines": 1551,
+      "bytes": 71437
+    },
+    {
+      "file": "environment.md",
+      "website": "https://pixi.prefix.dev/latest/workspace/environment/",
+      "source": "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/workspace/environment.md",
+      "lines": 190,
+      "bytes": 11023
+    },
+    {
+      "file": "multi-environment.md",
+      "website": "https://pixi.prefix.dev/latest/workspace/multi_environment/",
+      "source": "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/workspace/multi_environment.md",
+      "lines": 489,
+      "bytes": 17220
+    },
+    {
+      "file": "lock-file.md",
+      "website": "https://pixi.prefix.dev/latest/workspace/lock_file/",
+      "source": "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/workspace/lock_file.md",
+      "lines": 183,
+      "bytes": 9588
+    },
+    {
+      "file": "tasks.md",
+      "website": "https://pixi.prefix.dev/latest/workspace/advanced_tasks/",
+      "source": "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/workspace/advanced_tasks.md",
+      "lines": 719,
+      "bytes": 27673
+    },
+    {
+      "file": "conda-pypi.md",
+      "website": "https://pixi.prefix.dev/latest/concepts/conda_pypi/",
+      "source": "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/concepts/conda_pypi.md",
+      "lines": 243,
+      "bytes": 14024
+    },
+    {
+      "file": "pyproject.md",
+      "website": "https://pixi.prefix.dev/latest/python/pyproject_toml/",
+      "source": "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/python/pyproject_toml.md",
+      "lines": 322,
+      "bytes": 10481
+    },
+    {
+      "file": "configuration.md",
+      "website": "https://pixi.prefix.dev/latest/reference/pixi_configuration/",
+      "source": "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/reference/pixi_configuration.md",
+      "lines": 575,
+      "bytes": 26827
+    },
+    {
+      "file": "global-tools.md",
+      "website": "https://pixi.prefix.dev/latest/global_tools/introduction/",
+      "source": "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/global_tools/introduction.md",
+      "lines": 272,
+      "bytes": 8915
+    }
+  ],
+  "license": "LICENSE",
+  "snapshot_transformations": [
+    "Expanded MkDocs includes from v0.71.1",
+    "Rebased relative Markdown links to original official page URLs",
+    "Added per-document source attribution"
+  ],
+  "included_sources": [
+    "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/source_files/pixi_tomls/simple_pixi.toml",
+    "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/source_files/pixi_tomls/lots_of_channels.toml",
+    "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/source_files/pixi_tomls/main_pixi.toml",
+    "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/source_files/pixi_tomls/activation.toml",
+    "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/partials/conda-style-activation.md",
+    "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/source_files/pixi_tomls/pixi_task_alias.toml",
+    "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/source_files/pixi_tomls/tasks_depends_on.toml",
+    "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/source_files/pixi_tomls/task_default_environment.toml",
+    "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/source_files/pixi_tomls/task_arguments.toml",
+    "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/source_files/pixi_tomls/task_arguments_dependent.toml",
+    "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/source_files/pixi_tomls/task_arguments_partial.toml",
+    "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/source_files/pixi_tomls/task_minijinja_simple.toml",
+    "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/source_files/pixi_workspaces/minijinja/task_args/pixi.toml",
+    "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/source_files/pixi_tomls/task_visibility.toml",
+    "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/source_files/pixi_tomls/tasks_minijinja_inputs_outputs.toml",
+    "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/source_files/pixi_config_tomls/main_config.toml",
+    "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/source_files/pixi_config_tomls/detached_environments_path_config.toml",
+    "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/source_files/pixi_config_tomls/mirror_prefix_config.toml",
+    "https://github.com/prefix-dev/pixi/blob/v0.71.1/docs/source_files/pixi_config_tomls/oci_config.toml"
+  ]
+}

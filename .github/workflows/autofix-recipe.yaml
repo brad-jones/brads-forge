@@ -48,10 +48,7 @@ jobs:
           activate-environment: true
 
       - name: 🛠️ Additional Initialization
-        run: APM_TARGET=claude task init
-
-      - name: ♻️ Restore APM Lock File
-        run: git checkout -- apm.lock.yaml
+        run: task init
 
       - name: 📋 Gather Failure Details
         id: brief
@@ -140,6 +137,9 @@ jobs:
         with:
           pixi-version: v0.87.0
           activate-environment: true
+
+      - name: 🛠️ Additional Initialization
+        run: task init
 
       - name: 🏷️ Adopt the PR
         run: scripts/autofix.ts adopt --branch "$BRANCH"

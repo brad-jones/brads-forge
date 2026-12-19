@@ -26,10 +26,7 @@ jobs:
           activate-environment: true
 
       - name: 🛠️ Additional Initialization
-        run: APM_TARGET=claude task init
-
-      - name: ♻️ Restore APM Lock File
-        run: git checkout -- apm.lock.yaml
+        run: task init
 
       - name: 👮 Run Claude Code Review
         id: claude-review

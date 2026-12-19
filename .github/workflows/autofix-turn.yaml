@@ -87,10 +87,7 @@ jobs:
           activate-environment: true
 
       - name: 🛠️ Additional Initialization
-        run: APM_TARGET=claude task init
-
-      - name: ♻️ Restore APM Lock File
-        run: git checkout -- apm.lock.yaml
+        run: task init
 
       - name: 🌿 Switch to the PR Branch
         run: git switch "$BRANCH"
@@ -200,6 +197,9 @@ jobs:
         with:
           pixi-version: v0.87.0
           activate-environment: true
+
+      - name: 🛠️ Additional Initialization
+        run: task init
 
       - name: 🏁 Hand Over if Needed
         run: scripts/autofix.ts finish --pr "$PR" --head "$HEAD" ${{ needs.gate.outputs.action == 'summary' && '--summary' || '' }}

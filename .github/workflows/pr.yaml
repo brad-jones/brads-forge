@@ -22,6 +22,9 @@ jobs:
           pixi-version: v0.87.0
           activate-environment: true
 
+      - name: 🛠️ Additional Initialization
+        run: task init
+
       - name: 🔍 Find Changed Recipes
         id: changed
         run: scripts/changed-recipes.ts --base origin/${{ github.base_ref }}

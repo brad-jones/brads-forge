@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "workspace-memory": {
+      "type": "stdio",
+      "command": "dx",
+      "env": {
+        "MEMORY_FILE_PATH": "${PIXI_PROJECT_ROOT}/memory.jsonl"
+      },
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ]
+    },
+    "user-memory": {
+      "type": "stdio",
+      "command": "dx",
+      "env": {
+        "MEMORY_FILE_PATH": "${USER_MEMORY_FILE_PATH}"
+      },
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ]
+    }
+  }
+}

@@ -12,7 +12,6 @@ tasks:
     cmds:
       - task: init:git
       - task: init:deno
-      - task: init:apm
 
   init:git:
     cmds:
@@ -24,7 +23,6 @@ tasks:
       - task: init:lefthook
 
   init:lefthook:
-    if: '[ -n "$APM_TARGET" ] || [ -z "$CI" ]'
     sources:
       - lefthook.yaml
     cmds:
@@ -35,17 +33,6 @@ tasks:
       - deno.lock
     cmds:
       - deno install {{if .CI}}--frozen{{end}}
-
-  init:apm:
-    if: '[ -n "$APM_TARGET" ] || [ -z "$CI" ]'
-    sources:
-      - ./.apm/**/*
-      - apm.lock.yaml
-    cmds:
-      # Claude Code Remote provides MCP servers through claude.ai connectors and
-      # can't use the generated LSP config, so only install the APM packages there.
-      - apm install {{if .APM_TARGET}}--target {{.APM_TARGET}} --no-frozen{{end}} {{if eq .CLAUDE_CODE_REMOTE "true"}}--only apm{{end}}
-      - apm compile --clean {{if .APM_TARGET}}--target {{.APM_TARGET}}{{end}}
 
   update:
     desc: Interactively updates our dependencies to their latest versions.

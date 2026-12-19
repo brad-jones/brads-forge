@@ -31,5 +31,8 @@ jobs:
           pixi-version: v0.87.0
           activate-environment: true
 
+      - name: 🛠️ Additional Initialization
+        run: task init
+
       - name: 🩺 Start a Fix for Each Failed Recipe
         run: scripts/autofix.ts triage ${RUN_ID:+--run-id "$RUN_ID"}
