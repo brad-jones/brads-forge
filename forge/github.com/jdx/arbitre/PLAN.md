@@ -1,4 +1,4 @@
-# Recipe Plan: jactionlint
+# Recipe Plan: arbitre
 
 > **Skill reference:** [.apm/skills/forge-recipe/SKILL.md](../../../../.apm/skills/forge-recipe/SKILL.md)\
 > **DSL reference:**
@@ -10,28 +10,28 @@
 
 | Field       | Value                                                      |
 | ----------- | ---------------------------------------------------------- |
-| Name        | `jactionlint`                                              |
-| Upstream    | `https://github.com/jdx/jactionlint`                       |
+| Name        | `arbitre`                                                  |
+| Upstream    | `https://github.com/jdx/arbitre`                           |
 | Description | Lint, fix and run GitHub Actions workflows before you push |
 | License     | `MIT`                                                      |
-| Homepage    | `https://jactionlint.jdx.dev`                              |
+| Homepage    | `https://arbitre.jdx.dev`                                  |
 
 ## Version Source
 
 - **Method:** GitHub tags (`r.latestGithubTag`)
-- **Tag format:** `v2.7.2`
+- **Tag format:** `v3.1.0`
 - **Filter:** none needed
-- **Owner/Repo:** `jdx` / `jactionlint`
+- **Owner/Repo:** `jdx` / `arbitre`
 
 ## Source Assets
 
-- **Release page:** https://github.com/jdx/jactionlint/releases
-- **Asset naming pattern:** `jactionlint_{version}_{os}_{arch}.tar.gz` (`.zip` on Windows), where `{version}` has no `v`
+- **Release page:** https://github.com/jdx/arbitre/releases
+- **Asset naming pattern:** `arbitre_{version}_{os}_{arch}.tar.gz` (`.zip` on Windows), where `{version}` has no `v`
   prefix
-- **Archive format:** flat (no top-level directory). Contains `jactionlint` (`jactionlint.exe`), `LICENSE.txt`,
-  `README.md`, `NOTICE.md`, `CONTRIBUTING.md`, `docs/` and `man/`.
-- **Checksum strategy:** single `jactionlint_{version}_checksums.txt` file per release (matches the default checksum
-  file pattern, standard `<hash>  <filename>` format)
+- **Archive format:** flat (no top-level directory). Contains `arbitre` (`arbitre.exe`), `LICENSE.txt`, `README.md`,
+  `NOTICE.md`, `CONTRIBUTING.md`, `docs/` and `man/`.
+- **Checksum strategy:** single `arbitre_{version}_checksums.txt` file per release (matches the default checksum file
+  pattern, standard `<hash>  <filename>` format)
 
 ### OS Mapping
 
@@ -60,8 +60,8 @@
 ## Build Steps
 
 1. The archive is auto-extracted flat into the work dir.
-2. Move `./jactionlint*` to `$PREFIX/bin/` using `exe("jactionlint")`. Only the binary matches at the top level (`docs/`
-   and `man/` are directories, which the glob must not pick up).
+2. Move `./arbitre*` to `$PREFIX/bin/` using `exe("arbitre")`. Only the binary matches at the top level (`docs/` and
+   `man/` are directories, which the glob must not pick up).
 3. `chmod 755` on Unix.
 
 ## Runtime Dependencies
@@ -70,16 +70,16 @@ None. shellcheck and pyflakes are optional upstream integrations and are intenti
 
 ## Test Strategy
 
-- **Command:** `jactionlint --version` (invoked via `exe("jactionlint")`)
-- **Expected output format:** `2.7.2` followed by build info lines
+- **Command:** `arbitre --version` (invoked via `exe("arbitre")`)
+- **Expected output format:** `3.1.0` followed by build info lines
 - **Validation:** `r.coerceSemVer(output)` equals `pkgVersion`
 
 ## Verification Steps
 
 ```bash
-task generate RECIPE=forge/github.com/jdx/jactionlint/recipe.ts
-ls forge/github.com/jdx/jactionlint/generated/
-task dryrun RECIPE=forge/github.com/jdx/jactionlint/recipe.ts
+task generate RECIPE=forge/github.com/jdx/arbitre/recipe.ts
+ls forge/github.com/jdx/arbitre/generated/
+task dryrun RECIPE=forge/github.com/jdx/arbitre/recipe.ts
 ```
 
 ### Expected outcomes
