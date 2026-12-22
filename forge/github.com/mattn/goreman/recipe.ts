@@ -15,14 +15,17 @@ export default new r.Recipe({
     homepage: `https://github.com/${owner}/${repo}`,
     summary: "Foreman clone written in Go language",
     repository: `https://github.com/${owner}/${repo}`,
-    description: await r.http.get(`https://raw.githubusercontent.com/${owner}/${repo}/refs/heads/master/README.md`)
-      .text(),
+    description: await r.http.get(
+      `https://raw.githubusercontent.com/${owner}/${repo}/refs/heads/master/README.md`,
+      { timeout: 120_000, retry: 5 },
+    ).text(),
     license: "MIT",
   },
   build: {
     number: 0,
     dynamic_linking: {
       binary_relocation: false,
+      overlinking_behavior: "ignore",
     },
     func: async ({ prefixDir, exe, unix }) => {
       const goreman = r.path.join(prefixDir, "bin", exe("goreman"));
