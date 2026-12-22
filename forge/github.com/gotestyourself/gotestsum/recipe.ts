@@ -21,6 +21,7 @@ export default new r.Recipe({
     summary: "'go test' runner with output optimized for humans, JUnit XML for CI integration, and a results summary",
     description: await r.http.get(
       `https://raw.githubusercontent.com/${owner}/${repo}/refs/heads/main/README.md`,
+      { timeout: 60_000, retry: { limit: 5, retryOnTimeout: true } },
     ).text(),
     license: "Apache-2.0",
   },
