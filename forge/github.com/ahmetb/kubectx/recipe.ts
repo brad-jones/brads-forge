@@ -15,8 +15,9 @@ export default new r.Recipe({
   about: {
     homepage: "https://kubectx.dev",
     summary: "Faster way to switch between clusters and namespaces in kubectl",
-    description: await r.http.get("https://raw.githubusercontent.com/ahmetb/kubectx/refs/heads/master/README.md")
-      .text(),
+    description: await r.http.get("https://raw.githubusercontent.com/ahmetb/kubectx/refs/heads/master/README.md", {
+      retry: { limit: 6, backoffLimit: 30_000 },
+    }).text(),
     license: "Apache-2.0",
   },
   build: {
