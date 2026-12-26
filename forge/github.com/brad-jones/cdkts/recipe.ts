@@ -15,8 +15,9 @@ export default new r.Recipe({
   about: {
     homepage: "https://github.com/brad-jones/cdkts",
     summary: "CDK but TypeScript only, specifically built with Deno in mind.",
-    description: await r.http.get("https://raw.githubusercontent.com/brad-jones/cdkts/refs/heads/master/README.md")
-      .text(),
+    description: await r.http.get("https://raw.githubusercontent.com/brad-jones/cdkts/refs/heads/master/README.md", {
+      retry: { limit: 6, backoffLimit: 30_000 },
+    }).text(),
     license: "MIT",
   },
   build: {
