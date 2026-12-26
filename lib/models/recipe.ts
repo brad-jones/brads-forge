@@ -447,7 +447,7 @@ export class Recipe {
       return JSON.parse(await Deno.readTextFile(cachedSchema));
     } catch (e) {
       if (e instanceof Deno.errors.NotFound) {
-        const schema = await ky.get(JSON_SCHEMA_URL).json();
+        const schema = await ky.get(JSON_SCHEMA_URL, { retry: { limit: 6, backoffLimit: 30_000 } }).json();
         await Deno.writeTextFile(cachedSchema, JSON.stringify(schema));
         return schema as AnySchema;
       }
