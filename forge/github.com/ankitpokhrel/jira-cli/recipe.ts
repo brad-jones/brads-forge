@@ -17,6 +17,7 @@ export default new r.Recipe({
     summary: "Feature-rich interactive Jira command line.",
     description: await r.http.get(
       "https://raw.githubusercontent.com/ankitpokhrel/jira-cli/refs/heads/main/README.md",
+      { retry: { limit: 6, delay: (n) => 1000 * 2 ** (n - 1), jitter: true } },
     )
       .text(),
     license: "MIT",
