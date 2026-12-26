@@ -46,6 +46,7 @@ export default new r.Recipe({
     repository: `https://github.com/${owner}/${repo}`,
     description: await r.http.get(
       `https://raw.githubusercontent.com/${owner}/${repo}/refs/heads/dev/README.md`,
+      { retry: { limit: 6, backoffLimit: 30_000 } },
     ).text(),
     license: "MIT",
   },
