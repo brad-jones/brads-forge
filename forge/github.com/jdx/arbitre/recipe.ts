@@ -19,6 +19,7 @@ export default new r.Recipe({
     // The README shows GitHub Actions `${{ }}` expressions, which rattler-build would render as Jinja.
     description: (await r.http.get(
       `https://raw.githubusercontent.com/${owner}/${repo}/refs/heads/main/README.md`,
+      { retry: { limit: 5, backoffLimit: 10_000 } },
     ).text()).replaceAll("${{", () => `\${{ "\${{" }}`),
     license: "MIT",
   },
