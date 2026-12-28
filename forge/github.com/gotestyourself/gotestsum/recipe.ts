@@ -21,6 +21,8 @@ export default new r.Recipe({
     summary: "'go test' runner with output optimized for humans, JUnit XML for CI integration, and a results summary",
     description: await r.http.get(
       `https://raw.githubusercontent.com/${owner}/${repo}/refs/heads/main/README.md`,
+      // raw.githubusercontent.com intermittently returns 503; ride out longer outages than ky's default.
+      { retry: { limit: 6, backoffLimit: 30_000 } },
     ).text(),
     license: "Apache-2.0",
   },
