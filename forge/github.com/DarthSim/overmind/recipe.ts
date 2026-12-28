@@ -21,6 +21,7 @@ export default new r.Recipe({
     repository: `https://github.com/${owner}/${repo}`,
     description: await r.http.get(
       `https://raw.githubusercontent.com/${owner}/${repo}/refs/heads/master/README.md`,
+      { retry: 5, timeout: 60_000 },
     ).text(),
     license: "MIT",
   },
