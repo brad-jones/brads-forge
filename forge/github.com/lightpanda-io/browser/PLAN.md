@@ -29,13 +29,15 @@
 - **Asset naming pattern:** `lightpanda-{arch}-{os}` (note: arch comes before os, unlike the more common
   `{name}-{os}-{arch}` pattern — this doesn't matter since `githubReleaseAssets` matches os/arch via substring, not
   position)
-- **Assets present per release** (checked on tag `0.3.5`):
+- **Assets used per release** (checked on tag `1.0.11`):
   - `lightpanda-aarch64-linux`
+  - `lightpanda-aarch64-linux-musl`
   - `lightpanda-aarch64-macos`
   - `lightpanda-x86_64-linux`
+  - `lightpanda-x86_64-linux-musl`
   - `lightpanda-x86_64-macos`
-  - `lightpanda_0.3.5_amd64.deb` (ignored — no os/arch substring match, ok to skip)
-  - `lightpanda_0.3.5_arm64.deb` (ignored — no os/arch substring match, ok to skip)
+- Releases also carry `.debug` files and `.deb` packages. Asset names are matched exactly via `fileName`, which keeps
+  those out and stops the `-musl` assets from colliding with the gnu ones.
 - **Archive format:** none — each asset is a raw, uncompressed ELF/Mach-O executable (verified via `file` on a partial
   download). rattler-build will not try to extract these; the file lands as-is under
   `$SRC_DIR/<asset-name>/<asset-name>` because `target_directory` is set to the asset name.
@@ -62,12 +64,19 @@
 
 ### Supported Platforms
 
-- [x] linux-64
-- [x] linux-aarch64
+- [x] linux-64 (variants: `gnu`, `musl`)
+- [x] linux-aarch64 (variants: `gnu`, `musl`)
 - [x] osx-64
 - [x] osx-arm64
 - [ ] win-64 (not published upstream)
 - [ ] win-arm64 (not published upstream)
+
+### Linux Variants
+
+- `gnu`: dynamically linked against glibc. The highest symbol version needed (`readelf -V`) is `GLIBC_2.35` on x86_64
+  and `GLIBC_2.38` on aarch64, so the variant has a per-architecture `__glibc` run requirement.
+- `musl`: statically linked on both architectures (verified with `file`), so it runs on any linux and is tested
+  natively. `downPrioritize: 1` makes the solver prefer `gnu` wherever its `__glibc` requirement is met.
 
 ## Build Steps
 
@@ -79,8 +88,8 @@
 
 ## Runtime Dependencies
 
-- None — binary is dynamically linked only against `libc.so.6` / `libm.so.6` (verified via `ldd` on the linux-x86_64
-  binary). No conda-forge runtime deps required.
+- `gnu` variant: `__glibc >=2.35` (linux-64) or `__glibc >=2.38` (linux-aarch64). No conda-forge packages are needed.
+- `musl` variant and macOS: none.
 
 ## Test Strategy
 
@@ -108,7 +117,7 @@ task dryrun RECIPE=forge/github.com/lightpanda-io/browser/recipe.ts
 ### Expected outcomes
 
 - `task generate` should complete without errors and produce YAML files in `generated/` for linux-64, linux-aarch64,
-  osx-64, osx-arm64 (no win-64/win-arm64).
+  osx-64, osx-arm64 (no win-64/win-arm64), with `gnu` and `musl` variants for both linux platforms.
 - `task dryrun` should build and pass tests on the current platform (linux-64).
 - If either fails, diagnose the error and update the recipe accordingly.
 
