@@ -17,6 +17,7 @@ export default new r.Recipe({
     summary: "About kubectl plugin for Kubernetes OpenID Connect authentication (kubectl oidc-login)",
     description: await r.http.get(
       "https://raw.githubusercontent.com/int128/kubelogin/refs/heads/master/README.md",
+      { retry: { limit: 5 } },
     )
       .text(),
     license: "Apache-2.0",
