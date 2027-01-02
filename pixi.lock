@@ -98,7 +98,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/openai-3.77.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pip-26.3.1-pyh145f28c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pluggy-1.7.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/puremagic-2.3.1-pyhc364b38_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/puremagic-2.3.2-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pydantic-2.14.4-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pygments-2.21.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-dateutil-4.0.0-pyh5ded981_0.conda
@@ -129,7 +129,7 @@ environments:
       - conda: https://repo.prefix.dev/brads-forge/linux-64/deno-2.9.10-h81b34b9_4.conda
       - conda: https://repo.prefix.dev/brads-forge/linux-64/dprint-0.66.3-h81b34b9_3.conda
       - conda: https://repo.prefix.dev/brads-forge/linux-64/gh-2.108.0-h81b34b9_0.conda
-      - conda: https://repo.prefix.dev/brads-forge/linux-64/gh-aw-1.5.6-h81b34b9_0.conda
+      - conda: https://repo.prefix.dev/brads-forge/linux-64/gh-aw-1.5.7-h81b34b9_0.conda
       - conda: https://repo.prefix.dev/brads-forge/linux-64/lefthook-2.3.3-h81b34b9_2.conda
       - conda: https://repo.prefix.dev/brads-forge/linux-64/obscura-0.2.9-h81b34b9_0.conda
       - conda: https://repo.prefix.dev/brads-forge/linux-64/task-3.55.0-h81b34b9_2.conda
@@ -198,7 +198,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/openai-3.77.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pip-26.3.1-pyh145f28c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pluggy-1.7.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/puremagic-2.3.1-pyhc364b38_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/puremagic-2.3.2-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pydantic-2.14.4-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pygments-2.21.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-dateutil-4.0.0-pyh5ded981_0.conda
@@ -228,7 +228,7 @@ environments:
       - conda: https://repo.prefix.dev/brads-forge/linux-aarch64/deno-2.9.10-h6d4d2f9_4.conda
       - conda: https://repo.prefix.dev/brads-forge/linux-aarch64/dprint-0.66.3-he672143_3.conda
       - conda: https://repo.prefix.dev/brads-forge/linux-aarch64/gh-2.108.0-he672143_0.conda
-      - conda: https://repo.prefix.dev/brads-forge/linux-aarch64/gh-aw-1.5.6-h6d4d2f9_0.conda
+      - conda: https://repo.prefix.dev/brads-forge/linux-aarch64/gh-aw-1.5.7-h6d4d2f9_0.conda
       - conda: https://repo.prefix.dev/brads-forge/linux-aarch64/lefthook-2.3.3-he672143_2.conda
       - conda: https://repo.prefix.dev/brads-forge/linux-aarch64/obscura-0.2.9-he672143_0.conda
       - conda: https://repo.prefix.dev/brads-forge/linux-aarch64/task-3.55.0-he672143_2.conda
@@ -264,7 +264,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/openai-3.77.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pip-26.3.1-pyh145f28c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pluggy-1.7.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/puremagic-2.3.1-pyhc364b38_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/puremagic-2.3.2-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pydantic-2.14.4-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pygments-2.21.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-dateutil-4.0.0-pyh5ded981_0.conda
@@ -325,7 +325,7 @@ environments:
       - conda: https://repo.prefix.dev/brads-forge/osx-64/deno-2.9.10-he0f4bc8_4.conda
       - conda: https://repo.prefix.dev/brads-forge/osx-64/dprint-0.66.3-he0f4bc8_3.conda
       - conda: https://repo.prefix.dev/brads-forge/osx-64/gh-2.108.0-he0f4bc8_0.conda
-      - conda: https://repo.prefix.dev/brads-forge/osx-64/gh-aw-1.5.6-he0f4bc8_0.conda
+      - conda: https://repo.prefix.dev/brads-forge/osx-64/gh-aw-1.5.7-he0f4bc8_0.conda
       - conda: https://repo.prefix.dev/brads-forge/osx-64/lefthook-2.3.3-he0f4bc8_2.conda
       - conda: https://repo.prefix.dev/brads-forge/osx-64/obscura-0.2.9-he0f4bc8_0.conda
       - conda: https://repo.prefix.dev/brads-forge/osx-64/task-3.55.0-he0f4bc8_2.conda
@@ -359,7 +359,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/openai-3.77.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pip-26.3.1-pyh145f28c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pluggy-1.7.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/puremagic-2.3.1-pyhc364b38_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/puremagic-2.3.2-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pydantic-2.14.4-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pygments-2.21.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-dateutil-4.0.0-pyh5ded981_0.conda
@@ -418,7 +418,7 @@ environments:
       - conda: https://repo.prefix.dev/brads-forge/osx-arm64/deno-2.9.10-he8ea13f_4.conda
       - conda: https://repo.prefix.dev/brads-forge/osx-arm64/dprint-0.66.3-he8ea13f_3.conda
       - conda: https://repo.prefix.dev/brads-forge/osx-arm64/gh-2.108.0-he8ea13f_0.conda
-      - conda: https://repo.prefix.dev/brads-forge/osx-arm64/gh-aw-1.5.6-he8ea13f_0.conda
+      - conda: https://repo.prefix.dev/brads-forge/osx-arm64/gh-aw-1.5.7-he8ea13f_0.conda
       - conda: https://repo.prefix.dev/brads-forge/osx-arm64/lefthook-2.3.3-he8ea13f_2.conda
       - conda: https://repo.prefix.dev/brads-forge/osx-arm64/obscura-0.2.9-he8ea13f_0.conda
       - conda: https://repo.prefix.dev/brads-forge/osx-arm64/task-3.55.0-he8ea13f_2.conda
@@ -453,7 +453,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/openai-3.77.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pip-26.3.1-pyh145f28c_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pluggy-1.7.0-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/puremagic-2.3.1-pyhc364b38_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/puremagic-2.3.2-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pydantic-2.14.4-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pygments-2.21.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-dateutil-4.0.0-pyh5ded981_0.conda
@@ -516,7 +516,7 @@ environments:
       - conda: https://repo.prefix.dev/brads-forge/win-64/deno-2.9.10-h3c70cbc_4.conda
       - conda: https://repo.prefix.dev/brads-forge/win-64/dprint-0.66.3-h3c70cbc_3.conda
       - conda: https://repo.prefix.dev/brads-forge/win-64/gh-2.108.0-h3c70cbc_0.conda
-      - conda: https://repo.prefix.dev/brads-forge/win-64/gh-aw-1.5.6-h3c70cbc_0.conda
+      - conda: https://repo.prefix.dev/brads-forge/win-64/gh-aw-1.5.7-h3c70cbc_0.conda
       - conda: https://repo.prefix.dev/brads-forge/win-64/lefthook-2.3.3-h3c70cbc_2.conda
       - conda: https://repo.prefix.dev/brads-forge/win-64/obscura-0.2.9-h3c70cbc_0.conda
       - conda: https://repo.prefix.dev/brads-forge/win-64/task-3.55.0-h3c70cbc_2.conda
@@ -1537,6 +1537,7 @@ packages:
   - uvloop >=0.22.1
   - winloop >=0.2.3
   license: MIT
+  license_family: MIT
   run_exports: {}
   size: 191190
   timestamp: 1798592249359
@@ -1730,6 +1731,7 @@ packages:
   - socksio 1.*
   - trio >=0.34.0,<1.0
   license: BSD-3-Clause
+  license_family: BSD
   run_exports: {}
   size: 57920
   timestamp: 1798508708620
@@ -1929,17 +1931,17 @@ packages:
   run_exports: {}
   size: 30111
   timestamp: 1792063298993
-- conda: https://conda.anaconda.org/conda-forge/noarch/puremagic-2.3.1-pyhc364b38_0.conda
-  sha256: 5748bf8548d5b60170c1accb2dd25fb84b816c4eb1980f1d1bdb30ffa5e5914f
-  md5: 7ec035138a1206e15a4e057508dbac8a
+- conda: https://conda.anaconda.org/conda-forge/noarch/puremagic-2.3.2-pyhc364b38_0.conda
+  sha256: b03bc954d3a3db751c0eef254b6fa04060607b518b30873b94c4c779b133f6fc
+  md5: 495724b5ab14d1b09d114f4a45e2a86f
   depends:
   - python >=3.12
   - python
   license: MIT
   license_family: MIT
   run_exports: {}
-  size: 72962
-  timestamp: 1798125529975
+  size: 74846
+  timestamp: 1798825187391
 - conda: https://conda.anaconda.org/conda-forge/noarch/pydantic-2.14.4-pyh5ded981_0.conda
   sha256: d010123c72bc95bd3e101b9f1a0ba345e82237f743fa8cb010931781867c4b44
   md5: 7d1c1c1a2f13cdd32eb4fafbef4d2ce7
@@ -3501,13 +3503,13 @@ packages:
   run_exports: {}
   size: 13086101
   timestamp: 1797464375198
-- conda: https://repo.prefix.dev/brads-forge/linux-64/gh-aw-1.5.6-h81b34b9_0.conda
-  sha256: 20831763c7c5b6a29f48702f3780826c44be7e81ff78d1349ea6fc02e4346e8c
-  md5: 1dfeab0eb22be663d11b8b52d26af309
+- conda: https://repo.prefix.dev/brads-forge/linux-64/gh-aw-1.5.7-h81b34b9_0.conda
+  sha256: d859b1e3f68bdefb3764757a66d413e0d8879faef665245927d782191306f116
+  md5: 6b7cd08802862ecec020b24872c7bcb1
   license: MIT
   run_exports: {}
-  size: 19006392
-  timestamp: 1798083271569
+  size: 19180335
+  timestamp: 1798763678960
 - conda: https://repo.prefix.dev/brads-forge/linux-64/lefthook-2.3.3-h81b34b9_2.conda
   sha256: 25cdf8db2d5baff59f2bb05737cd3cb6a34f1a15da870ef3f25695277625aa97
   md5: 7209c50f5fb3df0bac8ed297a1f076f3
@@ -3557,13 +3559,13 @@ packages:
   run_exports: {}
   size: 11787557
   timestamp: 1797464455254
-- conda: https://repo.prefix.dev/brads-forge/linux-aarch64/gh-aw-1.5.6-h6d4d2f9_0.conda
-  sha256: 1abb48be7d2b97680bcf90670de67903d37b21c6e01221df3867c63e82cba2c5
-  md5: 0c86718cd0f7dfa95e5c068e94db7a2b
+- conda: https://repo.prefix.dev/brads-forge/linux-aarch64/gh-aw-1.5.7-h6d4d2f9_0.conda
+  sha256: 5123137a6a2d21a2f714bf1415d0c250dc3fd073529dd9ae396d66ab5c79478a
+  md5: 57448423d7ecf90da085ab2b3aa88ed6
   license: MIT
   run_exports: {}
-  size: 17008861
-  timestamp: 1798083336618
+  size: 17180683
+  timestamp: 1798763681177
 - conda: https://repo.prefix.dev/brads-forge/linux-aarch64/lefthook-2.3.3-he672143_2.conda
   sha256: b02d0a97dc7a97c15209c34cda5f88a2a1c640f3b1f23506e9b00987e5925cd8
   md5: 77c36d8bd145b7444f803e253035917a
@@ -3640,13 +3642,13 @@ packages:
   run_exports: {}
   size: 13369762
   timestamp: 1797464390940
-- conda: https://repo.prefix.dev/brads-forge/osx-64/gh-aw-1.5.6-he0f4bc8_0.conda
-  sha256: 6141100cbb34acc1a1790fbde285b75188273e7fd974fd89e1da27971bec610f
-  md5: 46de77945d455ca64adb14695c13dc66
+- conda: https://repo.prefix.dev/brads-forge/osx-64/gh-aw-1.5.7-he0f4bc8_0.conda
+  sha256: 7cec0ad1865964cba1f5700c00a4b18a834f676725c80664f26183316f2605d8
+  md5: aa0fe23188045299cffbe587d2662349
   license: MIT
   run_exports: {}
-  size: 19379727
-  timestamp: 1798083364147
+  size: 19546594
+  timestamp: 1798763742433
 - conda: https://repo.prefix.dev/brads-forge/osx-64/lefthook-2.3.3-he0f4bc8_2.conda
   sha256: b1dc007e79f1d7acf6e2decea13145c70a7f1aeb4108baaaae223428cb546a7e
   md5: 262fd699fbadf9d2d8486a62d1c6c2b9
@@ -3696,13 +3698,13 @@ packages:
   run_exports: {}
   size: 12373270
   timestamp: 1797464366314
-- conda: https://repo.prefix.dev/brads-forge/osx-arm64/gh-aw-1.5.6-he8ea13f_0.conda
-  sha256: afca8542a928f64a50c1c59dca7c829cf45d95617b00a49b017f2738e2f221e1
-  md5: fc2e49a81f8988210e498d474e53b15a
+- conda: https://repo.prefix.dev/brads-forge/osx-arm64/gh-aw-1.5.7-he8ea13f_0.conda
+  sha256: 3c1a834b1df9d41599e1524e92e84c1f70af943e2cdbcc1ecac5750261577e77
+  md5: 6273fb0bc2c15d5e4640973390219eb3
   license: MIT
   run_exports: {}
-  size: 17812141
-  timestamp: 1798083379468
+  size: 17986714
+  timestamp: 1798763745300
 - conda: https://repo.prefix.dev/brads-forge/osx-arm64/lefthook-2.3.3-he8ea13f_2.conda
   sha256: 412f82737fd51b622bb4b4d4d9af7fc04ccaa6389d7df6fe12dbb4ea0be22442
   md5: d83d407a620293bbe14bece27aeff1ba
@@ -3752,13 +3754,13 @@ packages:
   run_exports: {}
   size: 13317977
   timestamp: 1797464341238
-- conda: https://repo.prefix.dev/brads-forge/win-64/gh-aw-1.5.6-h3c70cbc_0.conda
-  sha256: 8ca0c7b1a83439358ebfcfd158d27750bb55b53f1dac96eb534c87143b4f1c59
-  md5: dad3ab9421a3c0f2cb2e0419515270f1
+- conda: https://repo.prefix.dev/brads-forge/win-64/gh-aw-1.5.7-h3c70cbc_0.conda
+  sha256: 314b61831fb1c60de1a3669b3863f10eb66b95181547926d66b0ed3d737e3019
+  md5: 0df3b51c2e83d96c9fbf034468654504
   license: MIT
   run_exports: {}
-  size: 19355594
-  timestamp: 1798083280619
+  size: 19529947
+  timestamp: 1798763685212
 - conda: https://repo.prefix.dev/brads-forge/win-64/lefthook-2.3.3-h3c70cbc_2.conda
   sha256: 92dd631264b81c429e4790c4211a2a07ff436441e61a17df86677ac16b77cb25
   md5: e46d812c13100020733fadb0d7fb965c
